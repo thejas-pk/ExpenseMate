@@ -1,0 +1,36 @@
+package com.expensetracker.Expense.Tracker.auth;
+
+import com.expensetracker.Expense.Tracker.repos.UserRepository;
+import com.expensetracker.Expense.Tracker.services.UserDetailsServiceImp;
+import lombok.Data;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableMethodSecurity
+@Data
+public class SecurityConfig {
+
+    @Autowired
+    private final PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private final UserDetailsServiceImp userDetailsServiceImp;
+
+    @Bean
+    @Autowired
+    public UserDetailsService userDetailsService(UserRepository userRepository, PasswordEncoder passwordEncoder){
+        return new UserDetailsServiceImp(userRepository,passwordEncoder);
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity, JwtAuthFilter jwtAuthFilter){
+
+    }
+}
